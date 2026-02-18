@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+        <variable
+            name="viewModel"
+            type="com.polet.apilogin.LoginViewModel" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#E8F5E9"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#FFFFFF"
+            android:orientation="vertical"
+            android:padding="30dp"
+            android:elevation="10dp">
+
+            <EditText
+                android:id="@+id/etUsername"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Usuario"
+                android:inputType="text"
+                android:maxLines="1"
+                android:padding="15dp"
+                android:layout_marginBottom="20dp"
+                android:background="#F1F8E9"
+                android:backgroundTint="#A5D6A7"
+                android:textColorHint="#4CAF50"
+                android:textSize="16sp"
+                android:text="@={viewModel.username}"/>
+
+            <EditText
+                android:id="@+id/etPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Contraseña"
+                android:inputType="textPassword"
+                android:maxLines="1"
+                android:padding="15dp"
+                android:layout_marginBottom="20dp"
+                android:background="#F3E5F5"
+                android:backgroundTint="#CE93D8"
+                android:textColorHint="#AB47BC"
+                android:textSize="16sp"
+                android:text="@={viewModel.password}"/>
+
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:visibility="@{viewModel.isLoading ? View.VISIBLE : View.GONE}"
+                android:layout_marginBottom="20dp"/>
+
+            <TextView
+                android:id="@+id/tvError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@{viewModel.errorMessage}"
+                android:textColor="#FF0000"
+                android:gravity="center"
+                android:visibility="@{viewModel.errorMessage != null ? View.VISIBLE : View.GONE}"
+                android:layout_marginBottom="20dp"/>
+
+            <Button
+                android:id="@+id/btnLogin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Iniciar Sesión"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:padding="12dp"
+                android:background="#AB47BC"
+                android:onClick="@{() -> viewModel.login()}"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+</layout>
